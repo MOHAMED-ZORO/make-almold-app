@@ -10,7 +10,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
-      - run: npm ci
+      - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: npx cap add android
       - name: App icon
@@ -25,3 +25,4 @@ jobs:
         with:
           name: cashier-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          
