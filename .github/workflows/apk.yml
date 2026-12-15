@@ -15,7 +15,11 @@ jobs:
       - run: npx cap add android
       - name: App icon
         continue-on-error: true
-        run: npx @capacitor/assets generate --android --iconBackgroundColor '#0f766e' --iconBackgroundColorDark '#0f766e'
+        run: |
+          npx @capacitor/assets generate --android || true
+          if ! find android/app/src/main/res -name 'ic_launcher_background*' | grep -q .; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          fi
       - name: Camera permission
         run: |
           sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <application#' android/app/src/main/AndroidManifest.xml
@@ -25,4 +29,3 @@ jobs:
         with:
           name: cashier-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
