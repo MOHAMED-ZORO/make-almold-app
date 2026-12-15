@@ -3,53 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="light dark">
 <title>كاشير</title>
 </head>
 <body>
-<header><h1>🛒 كاشير</h1><span id="mlState" class="pill">…</span></header>
+<header>
+  <h1 id="title">الكاشير</h1>
+  <button class="icon-btn" data-a="settings" data-i="sliders" aria-label="الإعدادات"></button>
+</header>
 <main>
   <section id="v-cashier" class="view active">
-    <video id="cam" autoplay playsinline muted></video>
-    <button class="btn primary big" data-a="scan">📸 مسح المنتج</button>
-    <div id="msg" class="msg"></div>
-    <div id="cands" class="cands"></div>
-    <div class="card"><div id="cart"></div><div class="total" id="total"></div>
-      <button class="btn ok big" data-a="checkout" id="co" disabled>إتمام البيع</button></div>
+    <div id="banner"></div>
+    <div class="cam">
+      <video id="cam" autoplay playsinline muted></video>
+      <div class="frame"></div>
+      <p class="cam-hint">ضع المنتج داخل الإطار</p>
+    </div>
+    <button class="btn primary big" id="scanBtn" data-a="scan" data-i="cam" disabled> مسح المنتج</button>
+    <div id="msg"></div>
+    <div id="cands"></div>
+    <div class="card">
+      <div class="card-h"><h2>السلة</h2><button class="link" data-a="clearCart" id="clearBtn" hidden>تفريغ</button></div>
+      <div id="cart"></div>
+    </div>
   </section>
 
   <section id="v-products" class="view">
-    <div class="card">
-      <h2>منتج جديد</h2>
-      <input id="pName" placeholder="اسم المنتج">
-      <input id="pPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="السعر">
-      <p class="hint">أضف 2–4 صور من زوايا مختلفة لدقة أعلى</p>
-      <div class="row">
-        <button class="btn" data-a="shoot">📷 كاميرا</button>
-        <button class="btn" data-a="pick">🖼️ معرض</button>
-      </div>
-      <input id="fCam" type="file" accept="image/*" capture="environment" hidden>
-      <input id="fPick" type="file" accept="image/*" multiple hidden>
-      <div id="photos" class="thumbs"></div>
-      <button class="btn primary big" data-a="save" id="saveBtn" disabled>حفظ المنتج</button>
-    </div>
+    <div class="search"><span data-i="search"></span><input id="q" type="search" placeholder="بحث في المنتجات"></div>
     <div id="grid" class="grid"></div>
+    <button class="fab" data-a="newProduct" data-i="plus" aria-label="منتج جديد"></button>
   </section>
 
   <section id="v-sales" class="view">
-    <div class="card"><div id="today" class="total"></div>
-      <div class="row"><button class="btn" data-a="export">⬇️ نسخة احتياطية</button>
-      <button class="btn" data-a="import">⬆️ استعادة</button></div>
-      <input id="fImport" type="file" accept="application/json" hidden></div>
+    <div class="stats" id="stats"></div>
     <div id="sales"></div>
   </section>
 </main>
+
+<div id="pay" hidden>
+  <div><small>المجموع</small><b id="payTotal"></b></div>
+  <button class="btn ok" data-a="pay">إتمام البيع</button>
+</div>
+
 <nav>
-  <button data-tab="cashier" class="on">🧾<span>الكاشير</span></button>
-  <button data-tab="products">📦<span>المنتجات</span></button>
-  <button data-tab="sales">📊<span>المبيعات</span></button>
+  <button data-tab="cashier" class="on"><i data-i="cart"></i><span>الكاشير</span></button>
+  <button data-tab="products"><i data-i="box"></i><span>المنتجات</span></button>
+  <button data-tab="sales"><i data-i="chart"></i><span>المبيعات</span></button>
 </nav>
+
+<div id="sheet"><div class="backdrop" data-a="close"></div><div class="panel" id="panel"></div></div>
 <div id="toast"></div>
+<input id="fPhoto" type="file" accept="image/*" multiple hidden>
+<input id="fImport" type="file" accept="application/json" hidden>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
